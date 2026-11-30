@@ -2,561 +2,360 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClickShop | Loja Online</title>
-
-<style>
-:root {
-  --pink: #f34e86;
-  --ink: #252525;
-  --muted: #777;
-  --bg: #f7f7f8;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  color: var(--ink);
-  background: var(--bg);
-}
-
-header {
-  background: white;
-  box-shadow: 0 2px 8px #0000000c;
-  position: sticky;
-  top: 0;
-  z-index: 5;
-}
-
-.top {
-  max-width: 1200px;
-  margin: auto;
-  padding: 16px 20px;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.logo {
-  font-size: 26px;
-  font-weight: 800;
-  color: var(--pink);
-  white-space: nowrap;
-  text-decoration: none;
-}
-
-.search {
-  flex: 1;
-  display: flex;
-  background: #f2f2f2;
-  border-radius: 7px;
-  overflow: hidden;
-}
-
-.search input {
-  border: 0;
-  background: transparent;
-  padding: 13px;
-  width: 100%;
-  outline: 0;
-}
-
-.search button {
-  border: 0;
-  background: var(--pink);
-  color: white;
-  padding: 0 20px;
-  cursor: pointer;
-}
-
-.cart {
-  border: 0;
-  background: none;
-  font-size: 24px;
-  cursor: pointer;
-}
-
-.nav {
-  max-width: 1200px;
-  margin: auto;
-  padding: 0 20px 12px;
-  display: flex;
-  gap: 22px;
-  color: #666;
-  font-size: 13px;
-}
-
-main {
-  max-width: 1200px;
-  margin: 24px auto;
-  padding: 0 20px;
-}
-
-.hero {
-  background: linear-gradient(110deg, #ffe0eb, #fff4f7);
-  border-radius: 12px;
-  padding: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 24px;
-}
-
-.hero h1 {
-  font-size: clamp(26px, 4vw, 42px);
-  margin: 0 0 10px;
-}
-
-.hero p {
-  color: #66535a;
-  margin: 0 0 18px;
-}
-
-.cta {
-  background: var(--pink);
-  color: white;
-  border: 0;
-  padding: 12px 20px;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.hero-art {
-  font-size: 80px;
-}
-
-.toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 20px 0;
-}
-
-.toolbar h2 {
-  margin: 0;
-}
-
-.toolbar select {
-  padding: 9px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  background: white;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.card {
-  background: white;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px #00000008;
-  transition: transform 0.15s;
-}
-
-.card:hover {
-  transform: translateY(-3px);
-}
-
-.photo {
-  height: 220px;
-  display: grid;
-  place-items: center;
-  background: #f4f1f2;
-  font-size: 72px;
-}
-
-.info {
-  padding: 14px;
-}
-
-.name {
-  margin: 0 0 9px;
-  min-height: 36px;
-  line-height: 1.35;
-}
-
-.price {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--pink);
-}
-
-.old {
-  font-size: 12px;
-  color: #999;
-  text-decoration: line-through;
-  margin-left: 7px;
-}
-
-.rating {
-  font-size: 12px;
-  color: #d58a20;
-  margin: 8px 0;
-}
-
-.buy {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid var(--pink);
-  color: var(--pink);
-  background: white;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.buy:hover {
-  background: var(--pink);
-  color: white;
-}
-
-footer {
-  text-align: center;
-  color: #888;
-  padding: 36px 20px;
-  margin-top: 30px;
-}
-
-@media (max-width: 850px) {
-  .products {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .photo {
-    height: 190px;
-  }
-
-  .nav {
-    overflow: auto;
-    white-space: nowrap;
-  }
-}
-
-@media (max-width: 600px) {
-  .top {
-    gap: 10px;
-    padding: 12px;
-  }
-
-  .logo {
-    font-size: 20px;
-  }
-
-  .search button {
-    padding: 0 12px;
-  }
-
-  .nav {
-    padding: 0 12px 10px;
-    gap: 15px;
-  }
-
-  main {
-    padding: 0 12px;
-    margin: 14px auto;
-  }
-
-  .hero {
-    padding: 22px;
-  }
-
-  .hero-art {
-    font-size: 52px;
-  }
-
-  .products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .photo {
-    height: 160px;
-    font-size: 58px;
-  }
-
-  .info {
-    padding: 11px;
-  }
-
-  .name {
-    font-size: 13px;
-  }
-
-  .price {
-    font-size: 17px;
-  }
-
-  .toolbar {
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .toolbar h2 {
-    font-size: 20px;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="feed.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MegaMart - Online Shopping</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
-<header>
-  <div class="top">
+<header class="header">
+  <div class="container">
+    <nav class="navigation">
 
-    <a class="logo" href="#">
-      ClickShop<span style="color:#333">.</span>
-    </a>
 
-    <form class="search" id="searchForm">
-      <input
-        id="searchInput"
-        placeholder="Buscar produtos..."
-        aria-label="Buscar produtos"
-      >
 
-      <button>Buscar</button>
-    </form>
+     
 
-    <button
-      class="cart"
-      aria-label="Carrinho"
-      onclick="alert('Seu carrinho está vazio por enquanto.')"
-    >
-      🛒
-    </button>
+<div class="profile-user">
+  <img
+    src="https://i.pravatar.cc/100?img=12"
+    alt="Foto do perfil"
+  >
 
+  <div class="profile-info">
+    <strong>T-Shop</strong>
+    <span>Minha conta</span>
   </div>
 
-  <nav class="nav">
-    <span>Moda feminina</span>
-    <span>Beleza</span>
-    <span>Acessórios</span>
-    <span>Casa</span>
-    <span>Ofertas</span>
-  </nav>
+  <span class="profile-arrow"></span>
+</div>
+
+      <div class="nav-links">
+        <a href="#">Groceries⌄</a>
+        <a href="#">Premium Fruits⌄</a>
+        <a href="#">Home & Kitchen⌄</a>
+        <a href="#">Fashion⌄</a>
+        <a href="#">Electronics⌄</a>
+        <a href="#">Beauty⌄</a>
+        <a href="#">Sports⌄</a>
+      </div>
+
+<a href="feed.html" class="logo">Vitrine<span>Network</span></a>
+
+
+      <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+
+
+    </nav>
+  </div>
 </header>
 
-<main>
+<main class="container">
 
-  <section class="hero">
+  <!-- BANNER -->
 
-    <div>
-      <h1>Seu estilo, do seu jeito.</h1>
+<section class="hero">
 
-      <p>
-        Descubra novidades e ofertas selecionadas para você.
-      </p>
+  <div class="banner-slider">
 
-      <button
-        class="cta"
-        onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})"
-      >
-        Ver produtos
-      </button>
+    <!-- BANNER 1 -->
+    <div class="banner-slide active">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1600&q=85">
+      <div class="banner-overlay"></div>
+      <div class="hero-content">
+        <p>Best Deal Online on Smart Watches</p>
+        <h1>SMART WEARABLE.</h1>
+        <h3>UP TO 80% OFF</h3>
+        <a href="#" class="hero-button">SHOP NOW →</a>
+      </div>
     </div>
 
-    <div class="hero-art" aria-hidden="true">
-      🛍️
+    <!-- BANNER 2 -->
+    <div class="banner-slide">
+      <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1600&q=85">
+      <div class="banner-overlay"></div>
+      <div class="hero-content">
+        <p>Latest Smartphones Collection</p>
+        <h1>SMARTPHONES.</h1>
+        <h3>UP TO 60% OFF</h3>
+        <a href="#" class="hero-button">SHOP NOW →</a>
+      </div>
     </div>
 
-  </section>
-
-  <div class="toolbar">
-
-    <h2 id="sectionTitle">
-      Mais populares
-    </h2>
-
-    <select id="sort">
-      <option value="default">Ordenar por</option>
-      <option value="low">Menor preço</option>
-      <option value="high">Maior preço</option>
-    </select>
+    <!-- BANNER 3 -->
+    <div class="banner-slide">
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1600&q=85">
+      <div class="banner-overlay"></div>
+      <div class="hero-content">
+        <p>Best Deals on Headphones</p>
+        <h1>NEW SOUND.</h1>
+        <h3>UP TO 50% OFF</h3>
+        <a href="#" class="hero-button">SHOP NOW →</a>
+      </div>
+    </div>
 
   </div>
 
-  <section class="products" id="produtos"></section>
+  <button class="slider-arrow prev" aria-label="Banner anterior">‹</button>
+  <button class="slider-arrow next" aria-label="Próximo banner">›</button>
+
+  <div class="slider-dots">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+
+</section>
+
+
+  <!-- SMARTPHONES -->
+  <section class="section">
+    <div class="section-heading">
+      <h2><span>Meus produtos</span></h2>
+      <a href="#">View All ›</a>
+    </div>
+
+    <div class="products">
+
+
+<article class="product-card">
+  <span class="discount">56% OFF</span>
+
+  <div class="product-image">
+    <img
+      src="https://trocafone.vtexassets.com/arquivos/ids/347962/smpsam0229bran-p.jpg?v=638907901764770000"
+      alt="Galaxy S22 Ultra"
+    >
+  </div>
+
+  <h3>Galaxy S22 Ultra</h3>
+  <p>₹32999 <del>₹74999</del></p>
+  <div class="saving">Save - ₹32000</div>
+</article>
+
+
+<article class="product-card">
+  <span class="discount">56% OFF</span>
+
+  <div class="product-image">
+    <img
+      src="https://www.idealworld.tv/cdn/shop/files/Smartwatch-in-Zinc-Alloy_8521147_3.jpg?v=1774966851&width=1024&utm_source=chatgpt.com"
+      alt="Galaxy S22 Ultra"
+    >
+  </div>
+
+  <h3>Galaxy S22 Ultra</h3>
+  <p>₹32999 <del>₹74999</del></p>
+  <div class="saving">Save - ₹32000</div>
+</article>
+
+
+<article class="product-card">
+  <span class="discount">56% OFF</span>
+
+  <div class="product-image">
+    <img
+      src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80&utm_source=chatgpt.com"
+      alt="Galaxy S22 Ultra"
+    >
+  </div>
+
+  <h3>Galaxy S22 Ultra</h3>
+  <p>₹32999 <del>₹74999</del></p>
+  <div class="saving">Save - ₹32000</div>
+</article>
+
+<article class="product-card">
+  <span class="discount">56% OFF</span>
+
+  <div class="product-image">
+    <img
+      src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80&utm_source=chatgpt.com"
+      alt="Relogio Ultra"
+    >
+  </div>
+
+  <h3>Galaxy S22 Ultra</h3>
+  <p>₹32999 <del>₹74999</del></p>
+  <div class="saving">Save - ₹32000</div>
+</article>
+
+<article class="product-card">
+  <span class="discount">56% OFF</span>
+
+  <div class="product-image">
+    <img
+      src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80&utm_source=chatgpt.com"
+      alt="Galaxy S22 Ultra"
+    >
+  </div>
+
+  <h3>Galaxy S22 Ultra</h3>
+  <p>₹32999 <del>₹74999</del></p>
+  <div class="saving">Save - ₹32000</div>
+</article>
+
+<article class="product-card">
+  <span class="discount">56% OFF</span>
+
+  <div class="product-image">
+    <img
+      src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80&utm_source=chatgpt.com"
+      alt="Caixa de som"
+    >
+  </div>
+
+  <h3>Galaxy S22 Ultra</h3>
+  <p>₹32999 <del>₹74999</del></p>
+  <div class="saving">Save - ₹32000</div>
+</article>
+
+
+<article class="product-card">
+  <span class="discount">56% OFF</span>
+
+  <div class="product-image">
+    <img
+      src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80&utm_source=chatgpt.com"
+      alt="Galaxy S22 Ultra"
+    >
+  </div>
+
+  <h3>Galaxy S22 Ultra</h3>
+  <p>₹32999 <del>₹74999</del></p>
+  <div class="saving">Save - ₹32000</div>
+</article>
+
+
+<article class="product-card">
+  <span class="discount">56% OFF</span>
+
+  <div class="product-image">
+    <img
+      src="https://trocafone.vtexassets.com/arquivos/ids/347962/smpsam0229bran-p.jpg?v=638907901764770000"
+      alt="Galaxy S22 Ultra"
+    >
+  </div>
+
+  <h3>Galaxy S22 Ultra</h3>
+  <p>₹32999 <del>₹74999</del></p>
+  <div class="saving">Save - ₹32000</div>
+</article>
+
+    </div>
+  </section>
+
+  <!-- CATEGORIAS -->
+  <section class="section">
+    <div class="section-heading">
+      <h2>Shop From <span>Top Categories</span></h2>
+      <a href="#">View All ›</a>
+    </div>
+
+    <div class="categories">
+      <div class="category"><div>📱</div><p>Mobile</p></div>
+      <div class="category"><div>🧴</div><p>Cosmetics</p></div>
+      <div class="category"><div>⌚</div><p>Electronics</p></div>
+      <div class="category"><div>🛋️</div><p>Furniture</p></div>
+      <div class="category"><div>⌚</div><p>Watches</p></div>
+      <div class="category"><div>🪴</div><p>Decor</p></div>
+      <div class="category"><div>💎</div><p>Accessories</p></div>
+    </div>
+  </section>
+
+  <!-- MARCAS -->
+  <section class="section">
+    <div class="section-heading">
+      <h2>Top <span>Electronics Brands</span></h2>
+      <a href="#">View All ›</a>
+    </div>
+
+    <div class="brands">
+      <div class="brand-card apple">
+        <div><small>IPHONE</small><h2>●</h2><p>UP TO 80% OFF</p></div>
+        <span>📱</span>
+      </div>
+
+      <div class="brand-card realme">
+        <div><small>REALME</small><h2>realme</h2><p>UP TO 80% OFF</p></div>
+        <span>📱</span>
+      </div>
+
+      <div class="brand-card xiaomi">
+        <div><small>XIAOMI</small><h2>mi</h2><p>UP TO 80% OFF</p></div>
+        <span>📱</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESSENCIAIS -->
+  <section class="section">
+    <div class="section-heading">
+      <h2>Daily <span>Essentials</span></h2>
+      <a href="#">View All ›</a>
+    </div>
+
+    <div class="essentials">
+      <div class="essential"><div>🛒</div><p>Daily Essentials</p><strong>UP to 50% OFF</strong></div>
+      <div class="essential"><div>🥦</div><p>Vegetables</p><strong>UP to 50% OFF</strong></div>
+      <div class="essential"><div>🍎</div><p>Fruits</p><strong>UP to 50% OFF</strong></div>
+      <div class="essential"><div>🍓</div><p>Strawberry</p><strong>UP to 50% OFF</strong></div>
+      <div class="essential"><div>🥭</div><p>Mango</p><strong>UP to 50% OFF</strong></div>
+      <div class="essential"><div>🍒</div><p>Cherry</p><strong>UP to 50% OFF</strong></div>
+    </div>
+  </section>
 
 </main>
 
-<footer>
-  © 2026 ClickShop · Loja demonstrativa
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-content">
+
+    <div class="footer-contact">
+      <h2>MegaMart</h2>
+      <h4>Contact Us</h4>
+      <p>☏ WhatsApp<br>+1 202-918-2132</p>
+      <p>☎ Call Us<br>+1 202-918-2132</p>
+      <h4>Download App</h4>
+      <div class="stores">
+        <span> App Store</span>
+        <span>▶ Google Play</span>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h4>Most Popular Categories</h4>
+      <a href="#">Staples</a>
+      <a href="#">Beverages</a>
+      <a href="#">Personal Care</a>
+      <a href="#">Home Care</a>
+      <a href="#">Baby Care</a>
+      <a href="#">Vegetables & Fruits</a>
+      <a href="#">Snacks & Foods</a>
+      <a href="#">Dairy & Bakery</a>
+    </div>
+
+    <div class="footer-column">
+      <h4>Customer Services</h4>
+      <a href="#">About Us</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">FAQs</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">E-Waste Policy</a>
+      <a href="#">Cancellation & Return Policy</a>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    © 2026 All rights reserved. MegaMart
+  </div>
 </footer>
 
-<script>
-
-const items = [
-
-
-
-  {
-    name: "Bolsa casual feminina",
-    price: 89.90,
-    old: 129.90,
-    emoji: "👜",
-    tag: "Acessórios"
-  },
-
-  {
-    name: "Tênis urbano confortável",
-    price: 149.90,
-    old: 199.90,
-    emoji: "👟",
-    tag: "Moda"
-  },
-
-  {
-    name: "Óculos de sol moderno",
-    price: 49.90,
-    old: 79.90,
-    emoji: "🕶️",
-    tag: "Acessórios"
-  },
-
-  {
-    name: "Kit cuidados com a pele",
-    price: 69.90,
-    old: 99.90,
-    emoji: "🧴",
-    tag: "Beleza"
-  },
-
-  {
-    name: "Relógio minimalista",
-    price: 119.90,
-    old: 159.90,
-    emoji: "⌚",
-    tag: "Acessórios"
-  },
-
-  {
-    name: "Blusa básica elegante",
-    price: 59.90,
-    old: 89.90,
-    emoji: "👚",
-    tag: "Moda"
-  },
-
-  {
-    name: "Fone de ouvido sem fio",
-    price: 99.90,
-    old: 149.90,
-    emoji: "🎧",
-    tag: "Eletrônicos"
-  },
-
-  {
-    name: "Caneca decorativa",
-    price: 29.90,
-    old: 39.90,
-    emoji: "☕",
-    tag: "Casa"
-  }
-
-];
-
-const money = n =>
-  n.toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL"
-  });
-
-function render() {
-
-  let q = document
-    .getElementById("searchInput")
-    .value.toLowerCase();
-
-  let list = items.filter(p =>
-    p.name.toLowerCase().includes(q) ||
-    p.tag.toLowerCase().includes(q)
-  );
-
-  const sort = document.getElementById("sort").value;
-
-  if (sort === "low") {
-    list.sort((a, b) => a.price - b.price);
-  }
-
-  if (sort === "high") {
-    list.sort((a, b) => b.price - a.price);
-  }
-
-  document.getElementById("sectionTitle").textContent =
-    q ? `Resultados para "${q}"` : "Mais populares";
-
-  document.getElementById("produtos").innerHTML =
-    list.length
-      ? list.map(p => `
-        <article class="card">
-
-          <div class="photo">
-            ${p.emoji}
-          </div>
-
-          <div class="info">
-
-            <p class="name">
-              ${p.name}
-            </p>
-
-            <div>
-              <span class="price">
-                ${money(p.price)}
-              </span>
-
-              <span class="old">
-                ${money(p.old)}
-              </span>
-            </div>
-
-            <div class="rating">
-              ★★★★★
-              <span style="color:#888">
-                (4,8)
-              </span>
-            </div>
-
-            <button
-              class="buy"
-              onclick="alert('Produto demonstrativo: conecte seu checkout para finalizar a compra.')"
-            >
-              Adicionar ao carrinho
-            </button>
-
-          </div>
-
-        </article>
-      `).join("")
-      : "<p>Nenhum produto encontrado.</p>";
-
-}
-
-document
-  .getElementById("searchForm")
-  .addEventListener("submit", e => {
-    e.preventDefault();
-    render();
-  });
-
-document
-  .getElementById("sort")
-  .addEventListener("change", render);
-
-render();
-
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>
